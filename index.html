@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <h1>amazon</h1>
+            </div>
+            <div class="search">
+                <input type="text" placeholder="Search Amazon" id="search-input">
+                <button id="search-btn">Search</button>
+            </div>
+            <div class="header-right">
+                <div class="account" onclick="showSignIn()">
+                    <span class="hello-signin">Hello, Sign in</span>
+                    <span class="account-lists">Account & Lists <span class="arrow">▼</span></span>
+                </div>
+                <div class="cart" onclick="showCart()">
+                    <span id="cart-count">0</span>
+                    <span class="cart-icon">🛒</span>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li class="dropdown">
+                    <a href="#" onclick="toggleDropdown('all-dropdown')">All</a>
+                    <div id="all-dropdown" class="dropdown-content">
+                        <a href="#" onclick="filterProducts('Electronics')">Electronics</a>
+                        <a href="#" onclick="filterProducts('Books')">Books</a>
+                        <a href="#" onclick="filterProducts('Home')">Home</a>
+                        <a href="#" onclick="filterProducts('Fashion')">Fashion</a>
+                        <a href="#" onclick="filterProducts('Toys')">Toys</a>
+                        <a href="#" onclick="filterProducts('Sports')">Sports</a>
+                        <a href="#" onclick="filterProducts('Beauty')">Beauty</a>
+                        <a href="#" onclick="filterProducts('Gift Cards')">Gift Cards</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="showTodaysDeals(); alert('Today\'s Deals - Amazing offers on selected products!')">Today's Deals</a></li>
+                <li><a href="#" onclick="filterProducts('all'); alert('Best Sellers - Our most popular products!')">Best Sellers</a></li>
+                <li><a href="#" onclick="alert('New Releases - Latest products and arrivals!')">New Releases</a></li>
+                <li><a href="#" onclick="alert('Prime - Join Prime for fast delivery and exclusive deals!')">Prime</a></li>
+                <li><a href="#" onclick="filterProducts('Fashion'); alert('Fashion - Latest trends and styles')">Fashion</a></li>
+                <li><a href="#" onclick="filterProducts('Home'); alert('Home & Kitchen - Everything for your home')">Home & Kitchen</a></li>
+                <li><a href="#" onclick="alert('Customer Service - Contact us at support@amazonclone.com or call 1800-123-4567')">Customer Service</a></li>
+                <li><a href="#" onclick="alert('Registry - Create wedding or baby registry')">Registry</a></li>
+                <li><a href="#" onclick="filterProducts('Gift Cards'); alert('Gift Cards - Perfect for any occasion')">Gift Cards</a></li>
+                <li><a href="#" onclick="alert('Sell on Amazon - Start selling today')">Sell</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="filters">
+            <button onclick="filterProducts('all')">All</button>
+            <button onclick="filterProducts('Electronics')">Electronics</button>
+            <button onclick="filterProducts('Books')">Books</button>
+            <button onclick="filterProducts('Home')">Home</button>
+            <button onclick="filterProducts('Fashion')">Fashion</button>
+            <button onclick="filterProducts('Toys')">Toys</button>
+            <button onclick="filterProducts('Sports')">Sports</button>
+            <button onclick="filterProducts('Beauty')">Beauty</button>
+            <button onclick="filterProducts('Gift Cards')">Gift Cards</button>
+            <button onclick="showTodaysDeals()">Today's Deals</button>
+        </div>
+        <div class="products">
+            <div class="product" data-id="1" data-category="Electronics" data-deal="true" onclick="showProductDetails(1)">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop" alt="Wireless Headphones">
+                <h3>Wireless Headphones</h3>
+                <div class="rating">★★★★☆ (4.5)</div>
+                <p><span class="original-price">₹10,000</span> <span class="deal-price">₹8,300</span></p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(1)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(1)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="2" data-category="Electronics" data-deal="true" onclick="showProductDetails(2)">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&h=200&fit=crop" alt="Smartphone">
+                <h3>Smartphone</h3>
+                <div class="rating">★★★★★ (5.0)</div>
+                <p>₹58,000</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(2)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(2)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="3" data-category="Electronics" data-deal="true" onclick="showProductDetails(3)">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&h=200&fit=crop" alt="Laptop">
+                <h3>Laptop</h3>
+                <div class="rating">★★★★☆ (4.2)</div>
+                <p>₹1,07,900</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(3)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(3)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="4" data-category="Books" onclick="showProductDetails(4)">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=200&h=200&fit=crop" alt="Book">
+                <h3>The Great Gatsby</h3>
+                <div class="rating">★★★★★ (4.8)</div>
+                <p>₹1,080</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(4)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(4)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="5" data-category="Home" onclick="showProductDetails(5)">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop" alt="Coffee Maker">
+                <h3>Coffee Maker</h3>
+                <div class="rating">★★★★☆ (4.3)</div>
+                <p>₹4,150</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(5)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(5)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="6" data-category="Fashion" data-deal="true" onclick="showProductDetails(6)">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=200&h=200&fit=crop" alt="Sneakers">
+                <h3>Sneakers</h3>
+                <div class="rating">★★★★☆ (4.1)</div>
+                <p><span class="original-price">₹8,000</span> <span class="deal-price">₹6,640</span></p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(6)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(6)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="7" data-category="Electronics" onclick="showProductDetails(7)">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&h=200&fit=crop" alt="Watch">
+                <h3>Smart Watch</h3>
+                <div class="rating">★★★★★ (4.7)</div>
+                <p>₹16,600</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(7)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(7)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="8" data-category="Electronics" onclick="showProductDetails(8)">
+                <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=200&h=200&fit=crop" alt="Camera">
+                <h3>Digital Camera</h3>
+                <div class="rating">★★★★☆ (4.4)</div>
+                <p>₹33,200</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(8)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(8)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="9" data-category="Electronics" onclick="showProductDetails(9)">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=200&h=200&fit=crop" alt="Tablet">
+                <h3>Tablet</h3>
+                <div class="rating">★★★★☆ (4.6)</div>
+                <p>₹24,900</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(9)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(9)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="10" data-category="Fashion" onclick="showProductDetails(10)">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&h=200&fit=crop" alt="Backpack">
+                <h3>Backpack</h3>
+                <div class="rating">★★★★★ (4.9)</div>
+                <p>₹3,320</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(10)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(10)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="11" data-category="Electronics" onclick="showProductDetails(11)">
+                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200&h=200&fit=crop" alt="Headphones">
+                <h3>Over-Ear Headphones</h3>
+                <div class="rating">★★★★☆ (4.5)</div>
+                <p>₹12,450</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(11)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(11)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="12" data-category="Electronics" onclick="showProductDetails(12)">
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=200&h=200&fit=crop" alt="Gaming Mouse">
+                <h3>Gaming Mouse</h3>
+                <div class="rating">★★★★★ (4.8)</div>
+                <p>₹2,490</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(12)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(12)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="13" data-category="Electronics" onclick="showProductDetails(13)">
+                <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=200&h=200&fit=crop" alt="Smart TV">
+                <h3>Smart TV</h3>
+                <div class="rating">★★★★☆ (4.6)</div>
+                <p>₹45,000</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(13)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(13)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="14" data-category="Electronics" onclick="showProductDetails(14)">
+                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&h=200&fit=crop" alt="Bluetooth Speaker">
+                <h3>Bluetooth Speaker</h3>
+                <div class="rating">★★★★★ (4.7)</div>
+                <p>₹3,500</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(14)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(14)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="15" data-category="Books" onclick="showProductDetails(15)">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=200&h=200&fit=crop" alt="1984 Book">
+                <h3>1984</h3>
+                <div class="rating">★★★★★ (4.9)</div>
+                <p>₹950</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(15)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(15)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="16" data-category="Home" onclick="showProductDetails(16)">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop" alt="Blender">
+                <h3>Blender</h3>
+                <div class="rating">★★★★☆ (4.4)</div>
+                <p>₹5,200</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(16)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(16)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="17" data-category="Fashion" onclick="showProductDetails(17)">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&h=200&fit=crop" alt="T-Shirt">
+                <h3>Cotton T-Shirt</h3>
+                <div class="rating">★★★★☆ (4.3)</div>
+                <p>₹1,200</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(17)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(17)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="18" data-category="Sports" onclick="showProductDetails(18)">
+                <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=200&h=200&fit=crop" alt="Basketball">
+                <h3>Basketball</h3>
+                <div class="rating">★★★★☆ (4.5)</div>
+                <p>₹1,800</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(18)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(18)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="19" data-category="Beauty" onclick="showProductDetails(19)">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=200&h=200&fit=crop" alt="Lipstick">
+                <h3>Red Lipstick</h3>
+                <div class="rating">★★★★★ (4.6)</div>
+                <p>₹800</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(19)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(19)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="20" data-category="Gift Cards" onclick="showProductDetails(20)">
+                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200&h=200&fit=crop" alt="Amazon Gift Card">
+                <h3>₹500 Amazon Gift Card</h3>
+                <div class="rating">★★★★★ (5.0)</div>
+                <p>₹500</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(20)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(20)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="21" data-category="Gift Cards" onclick="showProductDetails(21)">
+                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200&h=200&fit=crop" alt="Amazon Gift Card">
+                <h3>₹1000 Amazon Gift Card</h3>
+                <div class="rating">★★★★★ (5.0)</div>
+                <p>₹1,000</p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(21)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(21)">Buy now</button>
+                </div>
+            </div>
+            <div class="product" data-id="22" data-category="Gift Cards" data-deal="true" onclick="showProductDetails(22)">
+                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200&h=200&fit=crop" alt="Amazon Gift Card">
+                <h3>₹2000 Amazon Gift Card</h3>
+                <div class="rating">★★★★★ (5.0)</div>
+                <p><span class="original-price">₹2,500</span> <span class="deal-price">₹2,000</span></p>
+                <div class="product-card-buttons">
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCartFromDetails(22)">Add to Cart</button>
+                    <button class="buy-now-card" onclick="event.stopPropagation(); buyNow(22)">Buy now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <p>Total: ₹<span id="cart-total">0</span></p>
+        </div>
+    </div>
+    <div id="signin-modal" class="signin-modal">
+        <div class="signin-content">
+            <span class="close" onclick="closeSignIn()">&times;</span>
+            <div class="signin-header">
+                <h2>Sign in</h2>
+            </div>
+            <form class="signin-form">
+                <label for="email">Email or mobile phone number</label>
+                <input type="email" id="email" placeholder="Email or mobile phone number" required>
+                
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Password" required>
+                
+                <button type="submit" class="signin-btn">Sign in</button>
+                
+                <div class="signin-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="keep-signed-in">
+                        Keep me signed in. <a href="#" onclick="alert('Details')">Details</a>
+                    </label>
+                </div>
+                
+                <div class="signin-links">
+                    <a href="#" onclick="alert('Forgot Password?')">Forgot your password?</a>
+                </div>
+            </form>
+            
+            <div class="signin-footer">
+                <p>New to Amazon?</p>
+                <button class="create-account-btn" onclick="alert('Create account feature not implemented')">Create your Amazon account</button>
+            </div>
+        </div>
+    </div>
+    <div id="product-modal" class="product-modal">
+        <div class="product-content">
+            <span class="close" onclick="closeProductDetails()">&times;</span>
+            <div id="product-details"></div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Amazon Clone. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
